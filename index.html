@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#07080d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="VÔ DIỆN — Một shipper Sài Gòn đeo lên chiếc đai bị nguyền rủa. Game nhập vai thế giới mở, chơi dọc trên điện thoại.">
+<title>VÔ DIỆN — Kẻ Không Mặt</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" class="hidden">
+    <div class="hud-top">
+      <div id="hud-time">Ngày 1 · Đêm</div>
+      <div id="hud-money">150k</div>
+    </div>
+    <div class="bars">
+      <div class="bar"><span>Máu</span><i><b id="b-hp"></b></i></div>
+      <div class="bar nhan"><span>Nhân</span><i><b id="b-nhan"></b></i></div>
+      <div class="bar ma"><span>Ngạ</span><i><b id="b-ma"></b></i></div>
+    </div>
+    <div class="hud-sub">
+      <span id="hud-danh">Danh: Vô danh</span>
+      <span id="hud-threat">Hỗn loạn 12%</span>
+      <span id="hud-hieu">Manh mối 0</span>
+    </div>
+  </header>
+
+  <main id="view">
+    <!-- Title -->
+    <section id="scr-title" class="screen active">
+      <div class="title-art">
+        <div class="mask"><div class="eye l"></div><div class="eye r"></div></div>
+        <h1>VÔ DIỆN</h1>
+        <p class="tag">Kẻ Không Mặt</p>
+        <p class="blurb">Sài Gòn. Một shipper vô danh. Một chiếc đai đói khát.<br>Không ai bắt anh phải làm người hùng.</p>
+      </div>
+      <div class="menu">
+        <button id="btn-continue" class="btn hidden">Tiếp tục hành trình</button>
+        <button id="btn-new" class="btn primary">Bắt đầu mới</button>
+        <button id="btn-howto" class="btn ghost">Cách chơi</button>
+      </div>
+      <p class="foot">Chơi tốt nhất trên điện thoại, cầm dọc. Tự động lưu.</p>
+    </section>
+
+    <!-- Scene -->
+    <section id="scr-scene" class="screen">
+      <div id="scene-bg"></div>
+      <div id="scene-body">
+        <div id="scene-text"></div>
+        <div id="scene-choices"></div>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section id="scr-map" class="screen">
+      <div id="map">
+        <svg id="river" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M95,0 C80,20 92,35 72,45 C58,52 70,60 66,70 C62,80 40,82 30,100" />
+          <path class="canal" d="M0,55 C20,52 35,58 60,62" />
+        </svg>
+        <div id="map-nodes"></div>
+        <div id="map-phase"></div>
+      </div>
+      <div id="map-panel">
+        <h3 id="loc-name">Chọn một nơi</h3>
+        <p id="loc-sub"></p>
+        <div id="loc-actions"></div>
+        <p id="hint"></p>
+      </div>
+    </section>
+
+    <!-- Self -->
+    <section id="scr-self" class="screen scroll">
+      <div id="self-body"></div>
+    </section>
+
+    <!-- Journal -->
+    <section id="scr-log" class="screen scroll">
+      <div id="log-body"></div>
+    </section>
+
+    <!-- Fight -->
+    <section id="scr-fight" class="screen">
+      <canvas id="fight-cv"></canvas>
+      <div id="fight-over"></div>
+    </section>
+  </main>
+
+  <nav id="tabs" class="hidden">
+    <button data-tab="map" class="on">Bản đồ</button>
+    <button data-tab="self">Bản ngã</button>
+    <button data-tab="log">Nhật ký</button>
+    <button data-tab="menu">☰</button>
+  </nav>
+
+  <div id="toasts"></div>
+  <div id="modal" class="hidden"><div class="modal-card" id="modal-card"></div></div>
+</div>
+<script src="story.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
